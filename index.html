@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>สุขสันต์วันพ่อ 🩷</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Kanit & Prompt -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            prompt: ['Prompt', 'sans-serif'],
+            kanit: ['Kanit', 'sans-serif'],
+          },
+          colors: {
+            blush: {
+              50: '#FFF8FA',
+              100: '#FFEDF2',
+              200: '#FFD6E2',
+              300: '#FFB3C8',
+              400: '#FF85A8',
+              500: '#F45B89',
+              600: '#DB3E6E',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      font-family: 'Prompt', 'Kanit', sans-serif;
+      background: linear-gradient(145deg, #FFE4EC 0%, #FFF5F8 50%, #FFD6E4 100%);
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      height: 100dvh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Mobile Portrait Frame */
+    #app-shell {
+      width: 100%;
+      max-width: 430px;
+      height: 100dvh;
+      max-height: 932px;
+      background: linear-gradient(180deg, #FFF9FB 0%, #FFEFF4 55%, #FFE3EC 100%);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 60px rgba(244, 91, 137, 0.18);
+    }
+
+    @media (min-width: 450px) {
+      #app-shell {
+        height: 92dvh;
+        border-radius: 38px;
+        border: 6px solid #FFFFFF;
+      }
+    }
+
+    /* Gentle Floating Cartoon Decorations */
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); }
+      50% { transform: translateY(-10px) rotate(6deg) scale(1.05); }
+    }
+    .animate-float-soft {
+      animation: floatSoft 4.2s ease-in-out infinite;
+    }
+
+    /* Realistic Scanning Vibration */
+    @keyframes scanShake {
+      0% { transform: translate(0px, 0px) rotate(0deg); }
+      25% { transform: translate(-3px, 2px) rotate(-1deg); }
+      50% { transform: translate(3px, -2px) rotate(1deg); }
+      75% { transform: translate(-2px, -1.5px) rotate(-0.6deg); }
+      100% { transform: translate(0px, 0px) rotate(0deg); }
+    }
+    .scanning .scan-vibrate {
+      animation: scanShake 0.11s linear infinite;
+    }
+
+    /* Fingerprint Scanner Laser Bar */
+    @keyframes pinkLaser {
+      0% { top: 14%; opacity: 0.25; }
+      50% { top: 82%; opacity: 1; }
+      100% { top: 14%; opacity: 0.25; }
+    }
+    .laser-bar {
+      position: absolute;
+      left: 15%;
+      right: 15%;
+      height: 3.5px;
+      background: linear-gradient(90deg, transparent, #FF6B9A, #FFFFFF, #FF6B9A, transparent);
+      box-shadow: 0 0 14px #FF5C93, 0 0 6px #FFFFFF;
+      border-radius: 99px;
+      animation: pinkLaser 1.25s ease-in-out infinite;
+      display: none;
+    }
+    .scanning .laser-bar {
+      display: block;
+    }
+
+    @keyframes pulseAura {
+      0%, 100% { transform: scale(0.95); opacity: 0.65; }
+      50% { transform: scale(1.08); opacity: 0.2; }
+    }
+    .pulse-aura {
+      animation: pulseAura 2.4s infinite ease-in-out;
+    }
+
+    /* Pop-up Wiggling Envelope */
+    @keyframes wiggleDukDik {
+      0%, 100% { transform: rotate(0deg) scale(1) translateY(0); }
+      12% { transform: rotate(-6deg) scale(1.04) translateY(-5px); }
+      24% { transform: rotate(6deg) scale(1.05) translateY(-8px); }
+      36% { transform: rotate(-5deg) scale(1.03) translateY(-4px); }
+      48% { transform: rotate(5deg) scale(1.03) translateY(-6px); }
+      62% { transform: rotate(-2deg) scale(1.01) translateY(-2px); }
+      76% { transform: rotate(2deg) scale(1.01) translateY(-3px); }
+    }
+    .animate-duk-dik {
+      animation: wiggleDukDik 1.5s ease-in-out infinite;
+      transform-origin: center bottom;
+    }
+
+    /* Realistic 3D Envelope & Sliding Letter */
+    .env-scene {
+      perspective: 1000px;
+    }
+
+    .env-container {
+      position: relative;
+      width: 280px;
+      height: 185px;
+      margin: 0 auto;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .env-back {
+      position: absolute;
+      inset: 0;
+      background: #FF9EB9;
+      border-radius: 18px;
+      box-shadow: 0 18px 36px rgba(244, 91, 137, 0.26);
+      z-index: 1;
+    }
+
+    .env-letter-sheet {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 12px;
+      height: 158px;
+      background: linear-gradient(180deg, #FFFDFD 0%, #FFF3F7 100%);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+      z-index: 2;
+      transition: transform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .env-opened .env-letter-sheet {
+      transform: translateY(-108px);
+    }
+
+    .env-front-pocket {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      border-radius: 18px;
+      overflow: hidden;
+    }
+
+    .env-top-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 105px;
+      z-index: 4;
+      transform-origin: top center;
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.1s linear 0.28s;
+      pointer-events: none;
+    }
+
+    .env-opened .env-top-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .env-heart-seal {
+      position: absolute;
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 48px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+      pointer-events: none;
+      filter: drop-shadow(0 4px 10px rgba(244, 91, 137, 0.35));
+      transition: transform 0.35s ease, opacity 0.3s ease;
+    }
+
+    .env-opened .env-heart-seal {
+      transform: translateX(-50%) scale(0);
+      opacity: 0;
+    }
+
+    @keyframes letterExpandIn {
+      0% { transform: scale(0.84) translateY(22px); opacity: 0; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    .letter-card-pastel {
+      animation: letterExpandIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFF6F9 60%, #FFECF2 100%);
+    }
+
+    .smooth-emoji-particle {
+      position: fixed;
+      left: 0;
+      top: 0;
+      pointer-events: none;
+      z-index: 95;
+      will-change: transform, opacity;
+    }
+
+    @keyframes floatUpSparkle {
+      0% { transform: translateY(0) scale(0.6) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(-130px) scale(1.25) rotate(25deg); opacity: 0; }
+    }
+    .mini-pop-heart {
+      position: absolute;
+      pointer-events: none;
+      animation: floatUpSparkle 1.1s ease-out forwards;
+      z-index: 40;
+    }
+
+    @keyframes fallHearts {
+      0% { transform: translateY(-24px) rotate(0deg) scale(0.8); opacity: 1; }
+      100% { transform: translateY(105dvh) rotate(320deg) scale(1.1); opacity: 0; }
+    }
+    .falling-heart {
+      position: fixed;
+      top: -24px;
+      pointer-events: none;
+      z-index: 90;
+      animation: fallHearts linear forwards;
+    }
+
+    .stage-panel {
+      transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .stage-hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.96);
+      position: absolute;
+      inset: 0;
+    }
+    .stage-active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1);
+      position: relative;
+      height: 100%;
+    }
+
+    #puzzle-canvas {
+      touch-action: none;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Music (Auto-starts when Stage 2 opens after fingerprint scan) -->
+  <audio id="bg-music" loop preload="auto" playsinline>
+    <source src="song.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Mobile Portrait Shell -->
+  <main id="app-shell">
+
+    <button id="music-toggle-btn" type="button" aria-label="เปิดหรือปิดเสียงเพลง"
+            class="hidden absolute top-4 right-4 z-30 w-9 h-9 rounded-full bg-white/85 backdrop-blur-sm text-blush-500 shadow-sm items-center justify-center text-sm transition active:scale-90">
+      🎵
+    </button>
+
+    <div class="pointer-events-none absolute inset-0 overflow-hidden z-0">
+      <div class="absolute -top-12 -left-12 w-48 h-48 rounded-full bg-blush-200/50 blur-2xl"></div>
+      <div class="absolute top-1/3 -right-14 w-52 h-52 rounded-full bg-pink-200/45 blur-2xl"></div>
+      <div class="absolute -bottom-14 left-6 w-56 h-56 rounded-full bg-rose-200/50 blur-2xl"></div>
+
+      <span class="absolute top-8 left-7 text-xl opacity-65 animate-float-soft">🩷</span>
+      <span class="absolute top-14 right-8 text-lg opacity-60 animate-float-soft" style="animation-delay: 1.1s;">✨</span>
+      <span class="absolute bottom-12 left-8 text-lg opacity-55 animate-float-soft" style="animation-delay: 2s;">🌸</span>
+      <span class="absolute bottom-20 right-7 text-xl opacity-60 animate-float-soft" style="animation-delay: 0.6s;">💕</span>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- STEP 1: CUTE FINGERPRINT SCANNER                          -->
+    <!-- ========================================================= -->
+    <section id="stage-1" class="stage-panel stage-active z-10 flex flex-col justify-between items-center px-6 py-12 text-center">
+      
+      <div class="mt-4 flex flex-col items-center">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-white/85 text-blush-400 text-xs font-medium shadow-sm mb-3">
+          🔐 พื้นที่ลับเฉพาะคุณพ่อ
+        </span>
+        <h1 class="text-[22px] font-semibold text-blush-600 leading-snug">
+          สแกนนิ้วมือเพื่อยืนยันตัวตน<br/>ว่าเป็นคุณพ่อสุดที่รัก 🩷
+        </h1>
+      </div>
+
+      <div id="scanner-container" class="relative flex flex-col items-center justify-center my-auto">
+        <div class="absolute w-56 h-56 rounded-full bg-blush-200/50 pulse-aura"></div>
+        <div class="absolute w-46 h-46 rounded-full bg-pink-300/35 pulse-aura" style="animation-delay: 0.8s;"></div>
+
+        <div id="scanner-pad"
+             role="button"
+             tabindex="0"
+             aria-label="สแกนลายนิ้วมือ"
+             class="scan-vibrate relative w-40 h-40 rounded-full bg-white shadow-[0_14px_35px_rgba(244,91,137,0.22)] flex items-center justify-center cursor-pointer transition-transform duration-200 active:scale-95">
+          
+          <svg class="absolute inset-0 w-full h-full -rotate-90 pointer-events-none" viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="53" fill="none" stroke="#FFE4EC" stroke-width="6.5" />
+            <circle id="scan-progress-circle"
+                    cx="60" cy="60" r="53"
+                    fill="none"
+                    stroke="url(#pinkScanGrad)"
+                    stroke-width="6.5"
+                    stroke-linecap="round"
+                    stroke-dasharray="333.008"
+                    stroke-dashoffset="333.008" />
+            <defs>
+              <linearGradient id="pinkScanGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FF85A8" />
+                <stop offset="100%" stop-color="#E11D48" />
+              </linearGradient>
+            </defs>
+          </svg>
+
+          <div class="laser-bar"></div>
+
+          <div id="fingerprint-icon" class="relative z-10 text-blush-400 transition-colors duration-300 flex flex-col items-center">
+            <svg class="w-20 h-20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4" />
+              <path d="M14 13.12c0 2.38 0 6.38-1 8.88" />
+              <path d="M17.29 21.02c.12-.6.43-2.3.5-3.02" />
+              <path d="M2 12a10 10 0 0 1 18-6" />
+              <path d="M2 16h.01" />
+              <path d="M21.8 16c.2-2 .131-5.354 0-6" />
+              <path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2" />
+              <path d="M8.65 22c.21-.66.45-1.32.57-2" />
+              <path d="M9 6.8a6 6 0 0 1 9 5.2v2" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="mt-7">
+          <span id="scan-label" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/90 text-blush-500 text-xs font-medium shadow-sm">
+            <span>👆</span>
+            <span>วางนิ้วค้างไว้ตรงนี้นะคะ</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 opacity-60">
+        <span class="w-2 h-2 rounded-full bg-blush-400"></span>
+        <span class="w-2 h-2 rounded-full bg-blush-200"></span>
+        <span class="w-2 h-2 rounded-full bg-blush-200"></span>
+      </div>
+    </section>
+
+
+    <!-- ========================================================= -->
+    <!-- STEP 2: REAL INTERLOCKING JIGSAW PUZZLE (3x3 - photo1.jpg)-->
+    <!-- ========================================================= -->
+    <section id="stage-2" class="stage-panel stage-hidden z-10 flex flex-col justify-between items-center px-3 pt-6 pb-4">
+      
+      <div class="text-center shrink-0">
+        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/85 text-blush-500 text-xs font-medium shadow-sm">
+          <span>🧩</span>
+          <span id="puzzle-header-text">ต่อภาพความทรงจำ</span>
+        </span>
+      </div>
+
+      <div id="puzzle-stage-area" class="relative w-full flex-1 my-2 flex items-center justify-center">
+        <canvas id="puzzle-canvas" class="w-full h-full"></canvas>
+      </div>
+
+      <div class="flex items-center gap-2 opacity-60 shrink-0">
+        <span class="w-2 h-2 rounded-full bg-blush-200"></span>
+        <span class="w-2 h-2 rounded-full bg-blush-400"></span>
+        <span class="w-2 h-2 rounded-full bg-blush-200"></span>
+      </div>
+    </section>
+
+
+    <!-- ========================================================= -->
+    <!-- STEP 3 & 4: REALISTIC CUTE ENVELOPE -> PASTEL LETTER       -->
+    <!-- ========================================================= -->
+    <section id="stage-3" class="stage-panel stage-hidden z-10 flex flex-col justify-center items-center px-6 py-10 text-center">
+      
+      <div class="relative w-full flex-1 flex items-center justify-center">
+        
+        <div id="envelope-wrapper" class="flex flex-col items-center justify-center env-scene">
+          
+          <div id="envelope-hint" class="mb-6 px-4 py-1.5 rounded-full bg-white/95 shadow-sm text-blush-500 text-xs font-medium animate-bounce">
+            💌 มีจดหมายถึงพ่อ แตะเปิดเลย!
+          </div>
+
+          <div id="envelope-box" role="button" tabindex="0" aria-label="เปิดซองจดหมาย" class="env-container animate-duk-dik">
+            <div class="env-back"></div>
+
+            <div class="env-letter-sheet">
+              <div class="text-[14px] font-semibold text-blush-600">ถึง คุณพ่อสุดที่รัก 🩷</div>
+              <div class="text-[11px] text-blush-400 mt-1.5">สุขสันต์วันพ่อนะคะ...</div>
+            </div>
+
+            <div class="env-front-pocket">
+              <svg viewBox="0 0 280 185" class="w-full h-full">
+                <polygon points="0,0 145,98 0,185" fill="#FFC4D6" />
+                <polygon points="280,0 135,98 280,185" fill="#FFC4D6" />
+                <polygon points="0,185 140,86 280,185" fill="#FFB0C7" />
+                <polyline points="0,185 140,86 280,185" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.5" />
+                <ellipse cx="46" cy="148" rx="9" ry="5" fill="#F45B89" opacity="0.3" />
+                <ellipse cx="234" cy="148" rx="9" ry="5" fill="#F45B89" opacity="0.3" />
+              </svg>
+            </div>
+
+            <div class="env-top-flap">
+              <svg viewBox="0 0 280 105" class="w-full h-full overflow-visible">
+                <path d="M 4,0 L 276,0 L 140,100 Z" fill="#FF85A8" />
+                <path d="M 4,0 L 140,100 L 276,0" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="1.5" />
+              </svg>
+            </div>
+
+            <div class="env-heart-seal">
+              <svg viewBox="0 0 36 32" class="w-11 h-10 overflow-visible">
+                <path d="M18 30 C18 30 2 19.5 2 9.8 C2 4.5 6.2 1 11 1 C14.2 1 16.8 2.8 18 5.2 C19.2 2.8 21.8 1 25 1 C29.8 1 34 4.5 34 9.8 C34 19.5 18 30 18 30 Z"
+                      fill="#FF477E"
+                      stroke="#FFFFFF"
+                      stroke-width="2.5"
+                      stroke-linejoin="round" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Clean Cute Pastel Letter Card -->
+        <div id="greeting-card" class="hidden letter-card-pastel w-full max-w-[350px] rounded-[30px] shadow-[0_20px_50px_rgba(244,91,137,0.18)] border-2 border-blush-200/80 px-7 py-9 flex-col items-center text-center relative overflow-hidden">
+          
+          <div class="text-2xl mb-2">🩷</div>
+
+          <h2 class="text-xl font-semibold text-blush-600 mb-4">
+            สุขสันต์วันพ่อนะคะ
+          </h2>
+
+          <p class="text-slate-600 text-[15px] leading-relaxed font-normal">
+            ขอให้พ่อมีความสุขมากๆ<br/>
+            ถึงแม้เราไม่ค่อยไปหากันบ่อย<br/>
+            แต่หนูก็ยังรักพ่อเหมือนเดิม
+          </p>
+
+          <div class="mt-6 pt-3 border-t border-blush-200/60 w-full flex flex-col items-center">
+            <span class="text-blush-500 font-medium text-[15px]">
+              ขอตังด้วยนะคะ😁🙏
+            </span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const PUZZLE_IMAGE_FILE = "photo1.jpg";
+    const bgMusic = document.getElementById('bg-music');
+    const musicToggleBtn = document.getElementById('music-toggle-btn');
+
+    // =========================================================================
+    // HAPTIC VIBRATION HELPER
+    // =========================================================================
+    function vibratePulse(pattern) {
+      try {
+        if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+          navigator.vibrate(pattern);
+        }
+      } catch (_) {}
+    }
+
+    // =========================================================================
+    // NON-BLOCKING CUTE SOUND EFFECTS ENGINE
+    // =========================================================================
+    let audioCtx = null;
+    let cachedPaperBuffer = null;
+
+    function getAudioCtx() {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return null;
+      if (!audioCtx || audioCtx.state === 'closed') {
+        audioCtx = new Ctx();
+        cachedPaperBuffer = null;
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function ensurePaperBuffer(ctx) {
+      if (!ctx) return null;
+      if (cachedPaperBuffer && cachedPaperBuffer.sampleRate === ctx.sampleRate) {
+        return cachedPaperBuffer;
+      }
+      const duration = 0.36;
+      const frames = Math.max(1, Math.floor(ctx.sampleRate * duration));
+      const buffer = ctx.createBuffer(1, frames, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+
+      let prev = 0;
+      for (let i = 0; i < frames; i++) {
+        const t = i / frames;
+        const env = Math.sin(t * Math.PI) * (0.72 + 0.28 * Math.sin(t * Math.PI * 6));
+        const white = Math.random() * 2 - 1;
+        prev = (prev + 0.32 * white) / 1.32;
+        data[i] = prev * env;
+      }
+      cachedPaperBuffer = buffer;
+      return cachedPaperBuffer;
+    }
+
+    function triggerSound(fn) {
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        if (ctx.state === 'suspended') {
+          ctx.resume().then(() => {
+            try { fn(ctx); } catch (_) {}
+          }).catch(() => {});
+        } else {
+          fn(ctx);
+        }
+      } catch (_) {}
+    }
+
+    function playCuteNote(freq, duration = 0.16, type = 'sine', volume = 0.24, delay = 0, slideToFreq = null) {
+      triggerSound((ctx) => {
+        const startAt = ctx.currentTime + delay;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, startAt);
+        if (slideToFreq) {
+          osc.frequency.exponentialRampToValueAtTime(slideToFreq, startAt + duration);
+        }
+
+        gain.gain.setValueAtTime(0.0001, startAt);
+        gain.gain.linearRampToValueAtTime(volume, startAt + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, startAt + duration);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.start(startAt);
+        osc.stop(startAt + duration + 0.03);
+      });
+    }
+
+    function playCutePaperSfx(duration = 0.28, volume = 0.28, delay = 0, centerFreq = 1600) {
+      triggerSound((ctx) => {
+        const buffer = ensurePaperBuffer(ctx);
+        if (!buffer) return;
+        const startAt = ctx.currentTime + delay;
+
+        const source = ctx.createBufferSource();
+        source.buffer = buffer;
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(centerFreq, startAt);
+        filter.Q.setValueAtTime(0.9, startAt);
+
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.0001, startAt);
+        gain.gain.linearRampToValueAtTime(volume, startAt + duration * 0.2);
+        gain.gain.exponentialRampToValueAtTime(0.0001, startAt + duration);
+
+        source.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+
+        source.start(startAt, 0, duration);
+      });
+    }
+
+    const sfx = {
+      scanTick: (prog) => {
+        const base = 480 + prog * 360;
+        playCuteNote(base, 0.11, 'sine', 0.22, 0, base * 1.18);
+      },
+      unlockChime: () => {
+        playCuteNote(659.25, 0.14, 'triangle', 0.26, 0.00);
+        playCuteNote(880.00, 0.16, 'sine', 0.26, 0.08);
+        playCuteNote(1174.66, 0.34, 'sine', 0.28, 0.16);
+      },
+      piecePop: () => {
+        playCuteNote(540, 0.09, 'sine', 0.22, 0, 760);
+      },
+      pieceSnapCute: () => {
+        playCuteNote(659.25, 0.12, 'sine', 0.24, 0);
+        playCuteNote(987.77, 0.20, 'triangle', 0.25, 0.06);
+      },
+      puzzleCompleteCute: () => {
+        playCuteNote(523.25, 0.16, 'sine', 0.24, 0.00);
+        playCuteNote(659.25, 0.16, 'sine', 0.24, 0.10);
+        playCuteNote(783.99, 0.16, 'sine', 0.24, 0.20);
+        playCuteNote(1046.50, 0.42, 'triangle', 0.28, 0.30);
+      },
+      letterPaperOpen: () => {
+        playCutePaperSfx(0.24, 0.28, 0.00, 1450);
+        playCutePaperSfx(0.34, 0.28, 0.18, 2100);
+      }
+    };
+
+    // =========================================================================
+    // BACKGROUND MUSIC (Auto-starts when Stage 2 opens after scan completes)
+    // =========================================================================
+    let musicStarted = false;
+
+    function startBgMusicAutomaticallyOnStage2() {
+      if (!bgMusic || musicStarted) return;
+      musicStarted = true;
+      bgMusic.muted = false;
+      bgMusic.currentTime = 0;
+      bgMusic.volume = 0.75;
+
+      const playPromise = bgMusic.play();
+      if (playPromise && typeof playPromise.then === 'function') {
+        playPromise.then(() => {
+          musicToggleBtn.classList.remove('hidden');
+          musicToggleBtn.classList.add('flex');
+        }).catch(() => {
+          musicStarted = false;
+        });
+      } else {
+        musicToggleBtn.classList.remove('hidden');
+        musicToggleBtn.classList.add('flex');
+      }
+    }
+
+    musicToggleBtn.addEventListener('click', () => {
+      if (!bgMusic) return;
+      sfx.piecePop();
+      if (bgMusic.paused) {
+        bgMusic.play().catch(() => {});
+        musicToggleBtn.textContent = '🎵';
+      } else {
+        bgMusic.pause();
+        musicToggleBtn.textContent = '🔇';
+      }
+    });
+
+    // --- Stage Elements ---
+    const stage1 = document.getElementById('stage-1');
+    const stage2 = document.getElementById('stage-2');
+    const stage3 = document.getElementById('stage-3');
+
+    // --- Step 1 Elements ---
+    const scannerContainer = document.getElementById('scanner-container');
+    const scannerPad = document.getElementById('scanner-pad');
+    const progressCircle = document.getElementById('scan-progress-circle');
+    const fingerprintIcon = document.getElementById('fingerprint-icon');
+    const scanLabel = document.getElementById('scan-label');
+
+    // --- Step 2 Elements ---
+    const puzzleStageArea = document.getElementById('puzzle-stage-area');
+    const puzzleCanvas = document.getElementById('puzzle-canvas');
+    const puzzleHeaderText = document.getElementById('puzzle-header-text');
+
+    // --- Step 3 & 4 Elements ---
+    const envelopeWrapper = document.getElementById('envelope-wrapper');
+    const envelopeHint = document.getElementById('envelope-hint');
+    const envelopeBox = document.getElementById('envelope-box');
+    const greetingCard = document.getElementById('greeting-card');
+
+    function switchStage(num) {
+      [stage1, stage2, stage3].forEach((el, i) => {
+        if (i + 1 === num) {
+          el.classList.remove('stage-hidden');
+          el.classList.add('stage-active');
+        } else {
+          el.classList.remove('stage-active');
+          el.classList.add('stage-hidden');
+        }
+      });
+    }
+
+    function burstFallingHearts(count = 24) {
+      const icons = ['🩷', '💕', '🌸', '✨', '🤍', '💖'];
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('div');
+        el.className = 'falling-heart text-xl';
+        el.textContent = icons[Math.floor(Math.random() * icons.length)];
+        el.style.left = `${Math.random() * 100}vw`;
+        el.style.animationDuration = `${2.1 + Math.random() * 1.6}s`;
+        el.style.animationDelay = `${Math.random() * 0.35}s`;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 4200);
+      }
+    }
+
+    // =========================================================================
+    // BUTTER-SMOOTH rAF EMOJI RISING ANIMATION
+    // =========================================================================
+    const activeRisingEmojis = [];
+    let emojiRafId = null;
+    let lastEmojiTime = null;
+
+    function tickRisingEmojis(now) {
+      if (!lastEmojiTime) lastEmojiTime = now;
+      const dt = Math.min(0.05, (now - lastEmojiTime) / 1000);
+      lastEmojiTime = now;
+
+      for (let i = activeRisingEmojis.length - 1; i >= 0; i--) {
+        const item = activeRisingEmojis[i];
+        item.age += dt;
+        item.y -= item.speedY * dt;
+        item.x += Math.sin(item.age * item.swayFreq + item.phase) * item.swayAmp * dt;
+        item.rot += item.rotSpeed * dt;
+
+        let opacity = 1;
+        if (item.age < 0.25) {
+          opacity = item.age / 0.25;
+        } else if (item.y < 140) {
+          opacity = Math.max(0, (item.y + 40) / 180);
+        }
+
+        item.el.style.transform = `translate3d(${item.x.toFixed(1)}px, ${item.y.toFixed(1)}px, 0) rotate(${item.rot.toFixed(1)}deg) scale(${item.scale})`;
+        item.el.style.opacity = opacity.toFixed(3);
+
+        if (item.y < -60) {
+          item.el.remove();
+          activeRisingEmojis.splice(i, 1);
+        }
+      }
+
+      if (activeRisingEmojis.length > 0) {
+        emojiRafId = requestAnimationFrame(tickRisingEmojis);
+      } else {
+        lastEmojiTime = null;
+        emojiRafId = null;
+      }
+    }
+
+    function launchSmoothRisingEmojis(total = 22) {
+      const emojis = ['🩷', '🥰', '✨', '🌸', '💕', '🫶', '💖', '🌷'];
+      const vh = window.innerHeight || 800;
+      const vw = window.innerWidth || 400;
+
+      for (let i = 0; i < total; i++) {
+        setTimeout(() => {
+          const el = document.createElement('div');
+          el.className = 'smooth-emoji-particle text-2xl';
+          el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+          document.body.appendChild(el);
+
+          const startX = vw * (0.12 + Math.random() * 0.76);
+          const startY = vh + 10;
+
+          activeRisingEmojis.push({
+            el,
+            x: startX,
+            y: startY,
+            age: 0,
+            speedY: 135 + Math.random() * 55,
+            swayAmp: 18 + Math.random() * 18,
+            swayFreq: 2.2 + Math.random() * 1.4,
+            phase: Math.random() * Math.PI * 2,
+            rot: (Math.random() - 0.5) * 16,
+            rotSpeed: (Math.random() - 0.5) * 22,
+            scale: (0.9 + Math.random() * 0.25).toFixed(2),
+          });
+
+          if (!emojiRafId) {
+            lastEmojiTime = null;
+            emojiRafId = requestAnimationFrame(tickRisingEmojis);
+          }
+        }, i * 130);
+      }
+    }
+
+    function spawnMiniPopHeart(parentEl) {
+      const heart = document.createElement('span');
+      heart.className = 'mini-pop-heart text-base';
+      heart.textContent = ['🩷', '✨', '💕'][Math.floor(Math.random() * 3)];
+      const angle = (Math.random() - 0.5) * 110;
+      heart.style.left = `calc(50% + ${angle}px)`;
+      heart.style.top = '30%';
+      parentEl.appendChild(heart);
+      setTimeout(() => heart.remove(), 1100);
+    }
+
+
+    // =========================================================================
+    // STEP 1: PASTEL PINK FINGERPRINT SCANNER
+    // =========================================================================
+    const CIRCUMFERENCE = 2 * Math.PI * 53;
+    const HOLD_DURATION = 1750;
+    let isHolding = false;
+    let isUnlocked = false;
+    let progress = 0;
+    let lastTime = null;
+    let rafId = null;
+    let pulseTimer = 0;
+
+    function updateScannerVisuals() {
+      const offset = CIRCUMFERENCE * (1 - progress);
+      progressCircle.style.strokeDashoffset = offset;
+
+      if (isUnlocked) {
+        fingerprintIcon.classList.remove('text-blush-400', 'text-blush-600');
+        fingerprintIcon.classList.add('text-rose-500');
+        scanLabel.innerHTML = '<span>🔓</span><span>ปลดล็อคแล้ว!</span>';
+      } else if (isHolding) {
+        fingerprintIcon.classList.remove('text-blush-400');
+        fingerprintIcon.classList.add('text-blush-600');
+        scanLabel.innerHTML = '<span>✨</span><span>กำลังสแกน...</span>';
+      } else {
+        fingerprintIcon.classList.remove('text-blush-600', 'text-rose-500');
+        fingerprintIcon.classList.add('text-blush-400');
+        scanLabel.innerHTML = '<span>👆</span><span>วางนิ้วค้างไว้ตรงนี้นะคะ</span>';
+      }
+    }
+
+    function stepScan(now) {
+      if (!lastTime) lastTime = now;
+      const dt = now - lastTime;
+      lastTime = now;
+
+      if (isHolding && !isUnlocked) {
+        progress = Math.min(1, progress + dt / HOLD_DURATION);
+        pulseTimer += dt;
+        if (pulseTimer > 190) {
+          pulseTimer = 0;
+          spawnMiniPopHeart(scannerContainer);
+          sfx.scanTick(progress);
+          vibratePulse(35);
+        }
+        updateScannerVisuals();
+
+        if (progress >= 1) {
+          isUnlocked = true;
+          isHolding = false;
+          scannerPad.classList.remove('scanning');
+          updateScannerVisuals();
+
+          sfx.unlockChime();
+          vibratePulse([50, 40, 85]);
+          burstFallingHearts(20);
+
+          setTimeout(() => {
+            switchStage(2);
+            initJigsawPuzzle();
+            startBgMusicAutomaticallyOnStage2();
+          }, 700);
+          return;
+        }
+        rafId = requestAnimationFrame(stepScan);
+      } else if (!isHolding && !isUnlocked && progress > 0) {
+        progress = Math.max(0, progress - dt / 500);
+        updateScannerVisuals();
+        if (progress > 0) {
+          rafId = requestAnimationFrame(stepScan);
+        } else {
+          lastTime = null;
+        }
+      } else {
+        lastTime = null;
+      }
+    }
+
+    function beginHold(e) {
+      if (e && e.cancelable) e.preventDefault();
+      if (isUnlocked) return;
+
+      getAudioCtx();
+      isHolding = true;
+      pulseTimer = 0;
+      scannerPad.classList.add('scanning');
+      updateScannerVisuals();
+      sfx.scanTick(progress);
+      vibratePulse([40, 140, 40, 140, 40, 140, 40, 140, 40]);
+      spawnMiniPopHeart(scannerContainer);
+
+      lastTime = null;
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(stepScan);
+    }
+
+    function endHold(e) {
+      if (e && e.cancelable) e.preventDefault();
+      if (isUnlocked || !isHolding) return;
+      isHolding = false;
+      scannerPad.classList.remove('scanning');
+      vibratePulse(0);
+      lastTime = null;
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(stepScan);
+    }
+
+    scannerPad.addEventListener('touchstart', beginHold, { passive: false });
+    scannerPad.addEventListener('mousedown', beginHold);
+    window.addEventListener('touchend', endHold);
+    window.addEventListener('touchcancel', endHold);
+    window.addEventListener('mouseup', endHold);
+    scannerPad.addEventListener('contextmenu', (e) => e.preventDefault());
+
+
+    // =========================================================================
+    // STEP 2: ORIGINAL ASPECT RATIO PHOTO (photo1.jpg) FOR JIGSAW PUZZLE
+    // =========================================================================
+    let originalPhoto = null;
+    let photoAspect = 1;
+
+    const photoImg = new Image();
+    photoImg.onload = () => {
+      originalPhoto = photoImg;
+      if (photoImg.naturalWidth && photoImg.naturalHeight) {
+        photoAspect = photoImg.naturalWidth / photoImg.naturalHeight;
+      }
+      if (puzzleInitialized) {
+        resizeAndLayoutPuzzle();
+      }
+    };
+    photoImg.src = PUZZLE_IMAGE_FILE;
+
+
+    // =========================================================================
+    // SEAMLESS INTERLOCKING JIGSAW PUZZLE + CENTER ZOOM REVEAL
+    // =========================================================================
+    const GRID = 3;
+    const TAB_RATIO = 0.21;
+    const CLIP_MARGIN_RATIO = TAB_RATIO * 1.15;
+
+    let pieces = [];
+    let hEdges = [];
+    let vEdges = [];
+    let boardRect = { x: 0, y: 0, w: 0, h: 0, cellW: 0, cellH: 0 };
+    let activePiece = null;
+    let dragOffset = { x: 0, y: 0 };
+    let puzzleCompleted = false;
+    let showCompletedFullImage = false;
+    let revealZoomProgress = 0;
+    let revealZoomRaf = null;
+    let puzzleInitialized = false;
+
+    function traceJigsawPiecePath(ctx, row, col, cellW, cellH) {
+      const halfW = cellW / 2;
+      const halfH = cellH / 2;
+      const tabW = cellW * TAB_RATIO;
+      const tabH = cellH * TAB_RATIO;
+
+      const topDir    = row === 0        ? 0 : -hEdges[row - 1][col];
+      const rightDir  = col === GRID - 1 ? 0 :  vEdges[row][col];
+      const bottomDir = row === GRID - 1 ? 0 :  hEdges[row][col];
+      const leftDir   = col === 0        ? 0 : -vEdges[row][col - 1];
+
+      ctx.beginPath();
+      ctx.moveTo(-halfW, -halfH);
+      drawJigsawEdge(ctx, -halfW, -halfH, halfW, -halfH, topDir, tabH);
+      drawJigsawEdge(ctx, halfW, -halfH, halfW, halfH, rightDir, tabW);
+      drawJigsawEdge(ctx, halfW, halfH, -halfW, halfH, bottomDir, tabH);
+      drawJigsawEdge(ctx, -halfW, halfH, -halfW, -halfH, leftDir, tabW);
+      ctx.closePath();
+    }
+
+    function drawJigsawEdge(ctx, x1, y1, x2, y2, dir, tabSize) {
+      if (dir === 0) {
+        ctx.lineTo(x2, y2);
+        return;
+      }
+
+      const dx = x2 - x1;
+      const dy = y2 - y1;
+      const len = Math.hypot(dx, dy);
+      const ux = dx / len;
+      const uy = dy / len;
+      const nx = uy * dir;
+      const ny = -ux * dir;
+
+      const p = (t, n) => ({
+        x: x1 + ux * (len * t) + nx * (tabSize * n),
+        y: y1 + uy * (len * t) + ny * (tabSize * n),
+      });
+
+      const p1 = p(0.36, 0);
+      const c1 = p(0.42, 0.05);
+      const c2 = p(0.34, 0.55);
+      const p2 = p(0.37, 0.78);
+
+      const c3 = p(0.40, 1.08);
+      const c4 = p(0.60, 1.08);
+      const p3 = p(0.63, 0.78);
+
+      const c5 = p(0.66, 0.55);
+      const c6 = p(0.58, 0.05);
+      const p4 = p(0.64, 0);
+
+      ctx.lineTo(p1.x, p1.y);
+      ctx.bezierCurveTo(c1.x, c1.y, c2.x, c2.y, p2.x, p2.y);
+      ctx.bezierCurveTo(c3.x, c3.y, c4.x, c4.y, p3.x, p3.y);
+      ctx.bezierCurveTo(c5.x, c5.y, c6.x, c6.y, p4.x, p4.y);
+      ctx.lineTo(x2, y2);
+    }
+
+    function computeBoardDimensions(W, H, aspect) {
+      const maxW = W * 0.84;
+      const maxH = H * 0.54;
+      let boardW = maxW;
+      let boardH = boardW / aspect;
+      if (boardH > maxH) {
+        boardH = maxH;
+        boardW = boardH * aspect;
+      }
+      const boardX = (W - boardW) / 2;
+      const boardY = Math.max(10, H * 0.03);
+      return {
+        x: boardX,
+        y: boardY,
+        w: boardW,
+        h: boardH,
+        cellW: boardW / GRID,
+        cellH: boardH / GRID,
+      };
+    }
+
+    function computeZoomedCenterRect(W, H, aspect) {
+      const maxW = W * 0.94;
+      const maxH = H * 0.82;
+      let zW = maxW;
+      let zH = zW / aspect;
+      if (zH > maxH) {
+        zH = maxH;
+        zW = zH * aspect;
+      }
+      const zX = (W - zW) / 2;
+      const zY = (H - zH) / 2;
+      return { x: zX, y: zY, w: zW, h: zH };
+    }
+
+    function resizeAndLayoutPuzzle() {
+      const rect = puzzleStageArea.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      puzzleCanvas.width = rect.width * dpr;
+      puzzleCanvas.height = rect.height * dpr;
+
+      const ctx = puzzleCanvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const W = rect.width;
+      const H = rect.height;
+
+      const prevCellW = boardRect.cellW || (W * 0.25);
+      const prevCellH = boardRect.cellH || (W * 0.25);
+      boardRect = computeBoardDimensions(W, H, photoAspect);
+
+      if (!puzzleInitialized) {
+        buildPuzzlePieces(W, H);
+        puzzleInitialized = true;
+      } else {
+        pieces.forEach((p) => {
+          if (p.snapped) {
+            p.x = boardRect.x + (p.col + 0.5) * boardRect.cellW;
+            p.y = boardRect.y + (p.row + 0.5) * boardRect.cellH;
+          } else {
+            p.x = Math.min(W - boardRect.cellW * 0.45, Math.max(boardRect.cellW * 0.45, p.x * (boardRect.cellW / prevCellW)));
+            p.y = Math.min(H - boardRect.cellH * 0.45, Math.max(boardRect.y + boardRect.h + boardRect.cellH * 0.45, p.y * (boardRect.cellH / prevCellH)));
+          }
+        });
+      }
+
+      drawPuzzleScene();
+    }
+
+    function buildPuzzlePieces(W, H) {
+      hEdges = Array.from({ length: GRID - 1 }, () =>
+        Array.from({ length: GRID }, () => (Math.random() > 0.5 ? 1 : -1))
+      );
+      vEdges = Array.from({ length: GRID }, () =>
+        Array.from({ length: GRID - 1 }, () => (Math.random() > 0.5 ? 1 : -1))
+      );
+
+      pieces = [];
+      const allCoords = [];
+      for (let r = 0; r < GRID; r++) {
+        for (let c = 0; c < GRID; c++) {
+          allCoords.push({ r, c });
+        }
+      }
+
+      for (let i = allCoords.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [allCoords[i], allCoords[j]] = [allCoords[j], allCoords[i]];
+      }
+
+      const trayTop = boardRect.y + boardRect.h + boardRect.cellH * 0.62;
+      const trayBottom = H - boardRect.cellH * 0.48;
+      const row1Y = trayTop;
+      const row2Y = Math.max(trayTop + boardRect.cellH * 0.95, (trayTop + trayBottom) * 0.56);
+
+      allCoords.forEach((coord, idx) => {
+        const isFirstRow = idx < 5;
+        const countInRow = isFirstRow ? 5 : 4;
+        const idxInRow = isFirstRow ? idx : idx - 5;
+        const marginX = W * 0.12;
+        const usableW = W - marginX * 2;
+        const x = marginX + (usableW / (countInRow - 1)) * idxInRow;
+        const y = isFirstRow ? row1Y : row2Y;
+
+        pieces.push({
+          row: coord.r,
+          col: coord.c,
+          x,
+          y,
+          scale: 0.78,
+          snapped: false,
+        });
+      });
+    }
+
+    function animateRevealZoomToCenter() {
+      cancelAnimationFrame(revealZoomRaf);
+      const start = performance.now();
+      const duration = 650;
+
+      function step(now) {
+        const t = Math.min(1, (now - start) / duration);
+        revealZoomProgress = 1 - Math.pow(1 - t, 3);
+        drawPuzzleScene();
+        if (t < 1) {
+          revealZoomRaf = requestAnimationFrame(step);
+        }
+      }
+      revealZoomRaf = requestAnimationFrame(step);
+    }
+
+    function drawPuzzleScene() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const W = puzzleCanvas.width / dpr;
+      const H = puzzleCanvas.height / dpr;
+      const ctx = puzzleCanvas.getContext('2d');
+
+      ctx.clearRect(0, 0, W, H);
+
+      const { x: bx, y: by, w: bW, h: bH, cellW, cellH } = boardRect;
+
+      if (showCompletedFullImage) {
+        const z = computeZoomedCenterRect(W, H, photoAspect);
+        const k = revealZoomProgress;
+        const rx = bx + (z.x - bx) * k;
+        const ry = by + (z.y - by) * k;
+        const rw = bW + (z.w - bW) * k;
+        const rh = bH + (z.h - bH) * k;
+
+        ctx.save();
+        ctx.shadowColor = 'rgba(244, 91, 137, 0.24)';
+        ctx.shadowBlur = 28;
+        ctx.shadowOffsetY = 10;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        ctx.roundRect(rx - 10, ry - 10, rw + 20, rh + 20, 26);
+        ctx.fill();
+        ctx.restore();
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.roundRect(rx, ry, rw, rh, 18);
+        ctx.clip();
+        if (originalPhoto) {
+          ctx.drawImage(originalPhoto, rx, ry, rw, rh);
+        }
+        ctx.restore();
+        return;
+      }
+
+      ctx.save();
+      ctx.shadowColor = 'rgba(244, 91, 137, 0.16)';
+      ctx.shadowBlur = 24;
+      ctx.shadowOffsetY = 8;
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath();
+      ctx.roundRect(bx - 10, by - 10, bW + 20, bH + 20, 24);
+      ctx.fill();
+      ctx.restore();
+
+      ctx.fillStyle = '#FFF5F8';
+      ctx.beginPath();
+      ctx.roundRect(bx, by, bW, bH, 16);
+      ctx.fill();
+
+      for (let r = 0; r < GRID; r++) {
+        for (let c = 0; c < GRID; c++) {
+          const cx = bx + (c + 0.5) * cellW;
+          const cy = by + (r + 0.5) * cellH;
+          ctx.save();
+          ctx.translate(cx, cy);
+          traceJigsawPiecePath(ctx, r, c, cellW, cellH);
+          ctx.strokeStyle = 'rgba(244, 91, 137, 0.22)';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+
+      const ordered = [
+        ...pieces.filter((p) => p.snapped),
+        ...pieces.filter((p) => !p.snapped && p !== activePiece),
+        ...(activePiece ? [activePiece] : []),
+      ];
+
+      ordered.forEach((p) => {
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.scale(p.scale, p.scale);
+
+        if (!p.snapped) {
+          ctx.shadowColor = p === activePiece
+            ? 'rgba(244, 91, 137, 0.38)'
+            : 'rgba(244, 91, 137, 0.18)';
+          ctx.shadowBlur = p === activePiece ? 18 : 8;
+          ctx.shadowOffsetY = p === activePiece ? 10 : 4;
+        }
+
+        traceJigsawPiecePath(ctx, p.row, p.col, cellW, cellH);
+        ctx.save();
+        ctx.clip();
+
+        if (originalPhoto) {
+          const natW = originalPhoto.naturalWidth;
+          const natH = originalPhoto.naturalHeight;
+
+          const marginX = cellW * CLIP_MARGIN_RATIO;
+          const marginY = cellH * CLIP_MARGIN_RATIO;
+          const dstX = -cellW / 2 - marginX;
+          const dstY = -cellH / 2 - marginY;
+          const dstW = cellW + marginX * 2;
+          const dstH = cellH + marginY * 2;
+
+          const scaleX = natW / bW;
+          const scaleY = natH / bH;
+          const pieceBoardLeft = bx + p.col * cellW;
+          const pieceBoardTop = by + p.row * cellH;
+
+          const sx = (pieceBoardLeft - marginX - bx) * scaleX;
+          const sy = (pieceBoardTop - marginY - by) * scaleY;
+          const sw = dstW * scaleX;
+          const sh = dstH * scaleY;
+
+          ctx.drawImage(originalPhoto, sx, sy, sw, sh, dstX, dstY, dstW, dstH);
+        } else {
+          ctx.fillStyle = '#FFD6E2';
+          ctx.fillRect(-cellW, -cellH, cellW * 2, cellH * 2);
+        }
+        ctx.restore();
+
+        ctx.strokeStyle = p.snapped
+          ? 'rgba(255, 255, 255, 0.35)'
+          : 'rgba(255, 255, 255, 0.8)';
+        ctx.lineWidth = p.snapped ? 1 : 1.8;
+        ctx.stroke();
+
+        ctx.restore();
+      });
+    }
+
+    function getPointerPos(e) {
+      const rect = puzzleCanvas.getBoundingClientRect();
+      const clientX = e.touches && e.touches.length ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches && e.touches.length ? e.touches[0].clientY : e.clientY;
+      return {
+        x: clientX - rect.left,
+        y: clientY - rect.top,
+      };
+    }
+
+    function onPuzzlePointerDown(e) {
+      if (puzzleCompleted) return;
+      getAudioCtx();
+      if (isUnlocked && !musicStarted) startBgMusicAutomaticallyOnStage2();
+      const pos = getPointerPos(e);
+      const hitRadius = Math.max(boardRect.cellW, boardRect.cellH) * 0.56;
+
+      for (let i = pieces.length - 1; i >= 0; i--) {
+        const p = pieces[i];
+        if (p.snapped) continue;
+        const dist = Math.hypot(pos.x - p.x, pos.y - p.y);
+        if (dist <= hitRadius) {
+          activePiece = p;
+          activePiece.scale = 1.0;
+          dragOffset.x = pos.x - p.x;
+          dragOffset.y = pos.y - p.y;
+          sfx.piecePop();
+          vibratePulse(20);
+          drawPuzzleScene();
+          break;
+        }
+      }
+    }
+
+    function onPuzzlePointerMove(e) {
+      if (!activePiece || puzzleCompleted) return;
+      if (e.cancelable) e.preventDefault();
+      const pos = getPointerPos(e);
+      activePiece.x = pos.x - dragOffset.x;
+      activePiece.y = pos.y - dragOffset.y;
+
+      const targetX = boardRect.x + (activePiece.col + 0.5) * boardRect.cellW;
+      const targetY = boardRect.y + (activePiece.row + 0.5) * boardRect.cellH;
+      const dist = Math.hypot(activePiece.x - targetX, activePiece.y - targetY);
+      const snapThreshold = Math.min(boardRect.cellW, boardRect.cellH) * 0.34;
+
+      if (dist < snapThreshold) {
+        snapPieceIntoSlot(activePiece, targetX, targetY);
+      } else {
+        drawPuzzleScene();
+      }
+    }
+
+    function onPuzzlePointerUp() {
+      if (!activePiece || puzzleCompleted) return;
+      const targetX = boardRect.x + (activePiece.col + 0.5) * boardRect.cellW;
+      const targetY = boardRect.y + (activePiece.row + 0.5) * boardRect.cellH;
+      const dist = Math.hypot(activePiece.x - targetX, activePiece.y - targetY);
+      const dropThreshold = Math.min(boardRect.cellW, boardRect.cellH) * 0.42;
+
+      if (dist < dropThreshold) {
+        snapPieceIntoSlot(activePiece, targetX, targetY);
+      } else {
+        activePiece.scale = 0.78;
+        activePiece = null;
+        drawPuzzleScene();
+      }
+    }
+
+    function snapPieceIntoSlot(piece, tx, ty) {
+      piece.x = tx;
+      piece.y = ty;
+      piece.scale = 1.0;
+      piece.snapped = true;
+      activePiece = null;
+      sfx.pieceSnapCute();
+      vibratePulse(30);
+
+      const pop = document.createElement('span');
+      pop.className = 'mini-pop-heart text-lg';
+      pop.textContent = '🩷';
+      pop.style.left = `${tx - 10}px`;
+      pop.style.top = `${ty - 10}px`;
+      puzzleStageArea.appendChild(pop);
+      setTimeout(() => pop.remove(), 1100);
+
+      drawPuzzleScene();
+      checkAllPiecesSnapped();
+    }
+
+    function checkAllPiecesSnapped() {
+      if (pieces.every((p) => p.snapped)) {
+        puzzleCompleted = true;
+
+        setTimeout(() => {
+          showCompletedFullImage = true;
+          revealZoomProgress = 0;
+          puzzleHeaderText.textContent = 'รักพ่อที่สุดเลย 🩷';
+          sfx.puzzleCompleteCute();
+          vibratePulse([40, 35, 70]);
+          burstFallingHearts(32);
+          animateRevealZoomToCenter();
+
+          setTimeout(() => {
+            switchStage(3);
+          }, 3200);
+        }, 320);
+      }
+    }
+
+    function initJigsawPuzzle() {
+      puzzleCompleted = false;
+      showCompletedFullImage = false;
+      revealZoomProgress = 0;
+      cancelAnimationFrame(revealZoomRaf);
+      puzzleInitialized = false;
+      activePiece = null;
+      puzzleHeaderText.textContent = 'ต่อภาพความทรงจำ';
+      resizeAndLayoutPuzzle();
+    }
+
+    puzzleCanvas.addEventListener('touchstart', onPuzzlePointerDown, { passive: false });
+    puzzleCanvas.addEventListener('mousedown', onPuzzlePointerDown);
+    window.addEventListener('touchmove', onPuzzlePointerMove, { passive: false });
+    window.addEventListener('mousemove', onPuzzlePointerMove, { passive: false });
+    window.addEventListener('touchend', onPuzzlePointerUp);
+    window.addEventListener('mouseup', onPuzzlePointerUp);
+    window.addEventListener('resize', () => {
+      if (stage2.classList.contains('stage-active')) {
+        resizeAndLayoutPuzzle();
+      }
+    });
+
+
+    // =========================================================================
+    // STEP 3 & 4: REALISTIC 3D ENVELOPE -> PAPER SOUND + RISING EMOJIS
+    // =========================================================================
+    let envelopeOpened = false;
+
+    function handleOpenEnvelope(e) {
+      if (e && e.cancelable) e.preventDefault();
+      if (envelopeOpened) return;
+      envelopeOpened = true;
+
+      getAudioCtx();
+      if (isUnlocked && !musicStarted) startBgMusicAutomaticallyOnStage2();
+
+      envelopeBox.classList.remove('animate-duk-dik');
+      envelopeBox.classList.add('env-opened');
+      envelopeHint.style.opacity = '0';
+
+      sfx.letterPaperOpen();
+      vibratePulse(35);
+      launchSmoothRisingEmojis(22);
+
+      setTimeout(() => {
+        envelopeWrapper.classList.add('hidden');
+        greetingCard.classList.remove('hidden');
+        greetingCard.classList.add('flex');
+      }, 950);
+    }
+
+    envelopeBox.addEventListener('touchstart', handleOpenEnvelope, { passive: false });
+    envelopeBox.addEventListener('click', handleOpenEnvelope);
+  </script>
+</body>
+</html>
